@@ -492,9 +492,9 @@
     bac: {
       label: 'Broken access control',
       sectors: {
-        banking:    { scene: "ShopEasy's account API, where a request to update a customer profile includes a role field the server trusts without checking who's asking", stakes: "for a bank, that's the difference between a teller account and one that can approve wire transfers" },
-        government: { scene: "ShopEasy's staff-facing API, where a permissions field in the request body determines what an account can see or approve", stakes: "for a government system, that's the difference between a caseworker account and one that can approve benefit payments" },
-        generic:    { scene: "ShopEasy's account API, where a role field sent in the request body is trusted at face value instead of being read from the server's own records", stakes: "for an e-commerce app it's the difference between a customer account and one that can issue refunds or view every order" }
+        banking:    { scene: "Midas's account API, where a request to update a customer profile includes a role field the server trusts without checking who's asking", stakes: "for a bank, that's the difference between a teller account and one that can approve wire transfers" },
+        government: { scene: "Midas's staff-facing API, where a permissions field in the request body determines what an account can see or approve", stakes: "for a government system, that's the difference between a caseworker account and one that can approve benefit payments" },
+        generic:    { scene: "Midas's account API, where a role field sent in the request body is trusted at face value instead of being read from the server's own records", stakes: "for an e-commerce app it's the difference between a customer account and one that can issue refunds or view every order" }
       },
       stages: {
         deconstruct: {
@@ -544,9 +544,9 @@
     ssrf: {
       label: 'SSRF',
       sectors: {
-        banking:    { scene: "ShopEasy's API, where a feature meant to pull in a partner's public data from a supplied URL will fetch anything it's given, including internal addresses", stakes: "for a bank, that's a request that can reach internal systems no customer-facing feature should ever be able to touch" },
-        government: { scene: "ShopEasy's API, where a feature meant to fetch public agency data from a supplied URL doesn't restrict where that URL can point", stakes: "for a government system, that's a path from a public-facing feature into internal network services" },
-        generic:    { scene: "ShopEasy's API, where a feature meant to fetch a product image from a supplied URL will retrieve whatever address it's given, including ones that were never meant to be reachable from outside", stakes: "for an e-commerce app it's a public feature that can be pointed at internal infrastructure instead of a product photo" }
+        banking:    { scene: "Midas's API, where a feature meant to pull in a partner's public data from a supplied URL will fetch anything it's given, including internal addresses", stakes: "for a bank, that's a request that can reach internal systems no customer-facing feature should ever be able to touch" },
+        government: { scene: "Midas's API, where a feature meant to fetch public agency data from a supplied URL doesn't restrict where that URL can point", stakes: "for a government system, that's a path from a public-facing feature into internal network services" },
+        generic:    { scene: "Midas's API, where a feature meant to fetch a product image from a supplied URL will retrieve whatever address it's given, including ones that were never meant to be reachable from outside", stakes: "for an e-commerce app it's a public feature that can be pointed at internal infrastructure instead of a product photo" }
       },
       stages: {
         deconstruct: {
@@ -622,9 +622,9 @@
     cmdinjection: {
       label: 'Command injection',
       sectors: {
-        banking:    { scene: "ShopEasy's API, where a diagnostic endpoint that checks whether a partner service is reachable passes a supplied hostname straight into a shell command", stakes: "for a bank, that's a diagnostic feature that can be turned into a way to run commands on the server hosting customer systems" },
-        government: { scene: "ShopEasy's API, where a diagnostic endpoint checks connectivity to a supplied hostname by shelling out to a system command, without sanitising what's passed in", stakes: "for a government system, that's a small operational feature that can become a way to run arbitrary commands on infrastructure handling citizen data" },
-        generic:    { scene: "ShopEasy's API, where a diagnostic endpoint that pings a supplied hostname to check if a supplier's service is reachable passes that hostname straight into a shell command", stakes: "for an e-commerce app it's an operational convenience feature that can be turned into full command execution on the server" }
+        banking:    { scene: "Midas's API, where a diagnostic endpoint that checks whether a partner service is reachable passes a supplied hostname straight into a shell command", stakes: "for a bank, that's a diagnostic feature that can be turned into a way to run commands on the server hosting customer systems" },
+        government: { scene: "Midas's API, where a diagnostic endpoint checks connectivity to a supplied hostname by shelling out to a system command, without sanitising what's passed in", stakes: "for a government system, that's a small operational feature that can become a way to run arbitrary commands on infrastructure handling citizen data" },
+        generic:    { scene: "Midas's API, where a diagnostic endpoint that pings a supplied hostname to check if a supplier's service is reachable passes that hostname straight into a shell command", stakes: "for an e-commerce app it's an operational convenience feature that can be turned into full command execution on the server" }
       },
       stages: {
         deconstruct: {
@@ -648,9 +648,9 @@
     deserialization: {
       label: 'Insecure deserialization',
       sectors: {
-        banking:    { scene: "ShopEasy's API, where a serialized session or preference object from the client is deserialized directly into an application object without verifying what's actually inside it", stakes: "for a bank, that's a client-supplied blob that ends up trusted as if it came from the server's own logic" },
-        government: { scene: "ShopEasy's API, where a serialized state object from the client, for a saved application or draft, is deserialized without verifying its contents", stakes: "for a government system, that's citizen-submitted data being trusted to reconstruct application logic, not just fill in a form" },
-        generic:    { scene: "ShopEasy's API, where a serialized cart or preference object from the client is deserialized back into an application object without checking what it actually contains", stakes: "for an e-commerce app it's a shopping cart feature that can be turned into a way to make the server construct objects it never meant to construct" }
+        banking:    { scene: "Midas's API, where a serialized session or preference object from the client is deserialized directly into an application object without verifying what's actually inside it", stakes: "for a bank, that's a client-supplied blob that ends up trusted as if it came from the server's own logic" },
+        government: { scene: "Midas's API, where a serialized state object from the client, for a saved application or draft, is deserialized without verifying its contents", stakes: "for a government system, that's citizen-submitted data being trusted to reconstruct application logic, not just fill in a form" },
+        generic:    { scene: "Midas's API, where a serialized cart or preference object from the client is deserialized back into an application object without checking what it actually contains", stakes: "for an e-commerce app it's a shopping cart feature that can be turned into a way to make the server construct objects it never meant to construct" }
       },
       stages: {
         deconstruct: {
@@ -674,9 +674,9 @@
     xxe: {
       label: 'XXE',
       sectors: {
-        banking:    { scene: "ShopEasy's API, where a bulk order import feature accepts an XML file and the parser processes it with external entity resolution left enabled", stakes: "for a bank, that's a data import feature that can be turned into a way to read files off the server hosting financial data" },
-        government: { scene: "ShopEasy's API, where a record import feature accepts XML and the parser resolves external entities defined inside the file without restriction", stakes: "for a government system, that's a routine data submission feature that can expose files or internal services never meant to be reachable" },
-        generic:    { scene: "ShopEasy's API, where a bulk product or order import feature accepts an XML file and the parser resolves external entities defined inside it without restriction", stakes: "for an e-commerce app it's a supplier-facing import feature that can be turned into a way to read arbitrary files off the server" }
+        banking:    { scene: "Midas's API, where a bulk order import feature accepts an XML file and the parser processes it with external entity resolution left enabled", stakes: "for a bank, that's a data import feature that can be turned into a way to read files off the server hosting financial data" },
+        government: { scene: "Midas's API, where a record import feature accepts XML and the parser resolves external entities defined inside the file without restriction", stakes: "for a government system, that's a routine data submission feature that can expose files or internal services never meant to be reachable" },
+        generic:    { scene: "Midas's API, where a bulk product or order import feature accepts an XML file and the parser resolves external entities defined inside it without restriction", stakes: "for an e-commerce app it's a supplier-facing import feature that can be turned into a way to read arbitrary files off the server" }
       },
       stages: {
         deconstruct: {
@@ -1308,7 +1308,7 @@
 
   // ---------- labs (which real environment on labs.sarathg.me fits each topic) ----------
   const _LAB = {
-    shopeasy:  { name:'ShopEasy', url:'https://sarathg.me/shopeasy.html', what:'a vulnerable-and-patched e-commerce app (web + API)' },
+    midas:  { name:'Midas', url:'https://sarathg.me/midas.html', what:'a vulnerable-and-patched e-commerce app (web + API)' },
     pandora:   { name:'Pandora', url:'https://sarathg.me/pandora.html', what:'a self-hosted VAPT lab (SonarQube, ZAP, Nessus, DVWA, VulnShop)' },
     wazuh:     { name:'Wazuh SOC lab', url:'https://sarathg.me/wazuh.html', what:'a home SIEM you attack from Kali and detect' },
     wazeid:    { name:'Wazuh event ID reference', url:'https://sarathg.me/wazuh-event-ids.html', what:'the events each attack leaves behind' },
@@ -1325,9 +1325,9 @@
     webrecon:  { name:'Web Recon toolkit', url:'https://github.com/secretguard/web-recon', what:'automated recon and asset discovery' }
   };
   const LABS = {
-    sqli:['shopeasy','pandora'], ratelimit:['shopeasy'], idor:['shopeasy'], xss:['shopeasy','pandora'], bac:['shopeasy'],
-    csrf:['shopeasy','pandora'], fileupload:['pandora'], cmdinjection:['pandora'], misconfig:['pandora'], ssrf:['pandora'],
-    bola:['shopeasy'], massassign:['shopeasy'], jwtflaws:['shopeasy'], credstuffing:['shopeasy'], passreset:['shopeasy'],
+    sqli:['midas','pandora'], ratelimit:['midas'], idor:['midas'], xss:['midas','pandora'], bac:['midas'],
+    csrf:['midas','pandora'], fileupload:['pandora'], cmdinjection:['pandora'], misconfig:['pandora'], ssrf:['pandora'],
+    bola:['midas'], massassign:['midas'], jwtflaws:['midas'], credstuffing:['midas'], passreset:['midas'],
     portrecon:['webrecon','wazuh'], pivoting:['pivot','pivotg'],
     siemdetect:['wazuh','splunk','wazeid'], threathunt:['wazuh','splunk'], logtriage:['wazuh','wazlog','parallax'],
     phishinganalysis:['freeticket','chameleon'], phishingcampaign:['freeticket','chameleon'],
